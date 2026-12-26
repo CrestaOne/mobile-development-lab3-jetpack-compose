@@ -9,9 +9,10 @@
 
 Ознакомиться с базовыми конструкциями фреймворка Jetpack Compose и закрепить
 на практике декларативное построение интерфейса. В репозитории собраны
-практическое приложение **Happy Birthday** и все четыре контрольных задания
-для самопроверки: **Compose Article**, **Task Manager**, **Compose Quadrant**
-и **My Information**.
+практическое приложение **«С днём рождения!»** и все четыре контрольных задания
+для самопроверки: **«Статья о Compose»**, **«Менеджер задач»**,
+**«Квадранты Compose»** и **«Обо мне»**. Все отображаемые строки локализованы
+на русский язык; имена проектов и пакетов сохранены по заданию.
 
 ## Средства разработки
 
@@ -28,11 +29,11 @@
 
 | Папка | Приложение | Раздел задания |
 |---|---|---|
-| `HappyBirthday/` | Happy Birthday | Практическая часть: текст, `Column`, `Box`, `Image`, `ContentScale`, `alpha`, строковые ресурсы |
-| `ComposeArticle/` | Compose Article | Контрольное задание 1: статья о Jetpack Compose |
-| `TaskManager/` | Task Manager | Контрольное задание 2: экран выполненного задания |
-| `ComposeQuadrant/` | Compose Quadrant | Контрольное задание 3: четыре квадранта с описанием composable-функций |
-| `MyInformation/` | My Information | Контрольное задание 4: краткая информация о студенте |
+| `HappyBirthday/` | С днём рождения! | Практическая часть: текст, `Column`, `Box`, `Image`, `ContentScale`, `alpha`, строковые ресурсы |
+| `ComposeArticle/` | Статья о Compose | Контрольное задание 1: статья о Jetpack Compose |
+| `TaskManager/` | Менеджер задач | Контрольное задание 2: экран выполненного задания |
+| `ComposeQuadrant/` | Квадранты Compose | Контрольное задание 3: четыре квадранта с описанием composable-функций |
+| `MyInformation/` | Обо мне | Контрольное задание 4: краткая информация о студенте |
 | `docs/screenshots/` | — | Скриншоты всех пяти приложений с эмулятора Android 8.0 |
 
 Каждый каталог — самостоятельный проект Android Studio. Код активности
@@ -40,7 +41,7 @@
 `app/src/main/res/values/strings.xml`, тема запуска — в
 `app/src/main/res/values/themes.xml`.
 
-## 1. Happy Birthday — практическое приложение
+## 1. «С днём рождения!» (проект `HappyBirthday`) — практическое приложение
 
 Проект `HappyBirthday` создаёт поздравительную открытку. В
 `MainActivity.onCreate()` вызывается `setContent { ... }`; внутри `Surface`
@@ -49,16 +50,18 @@
 Строки вынесены в ресурсы:
 
 ```xml
-<string name="app_name">Happy Birthday</string>
-<string name="happy_birthday_text">Happy Birthday Sam!</string>
-<string name="signature_text">From Emma</string>
+<string name="app_name">С днём рождения!</string>
+<string name="happy_birthday_text">С днём рождения, Сэм!</string>
+<string name="signature_text">От Эммы</string>
 ```
 
 `GreetingText(message, from, modifier)` строит вертикальный `Column` с
 `Arrangement.Center`, поэтому поздравление и подпись не перекрывают друг друга.
-Первый `Text` использует `fontSize = 100.sp`, `lineHeight = 116.sp`,
-`textAlign = TextAlign.Center`. Подпись имеет размер `36.sp` и прижата к
-правому краю через `Modifier.align(Alignment.End)`.
+Первый `Text` использует `fontSize = 72.sp`, `lineHeight = 88.sp`,
+`textAlign = TextAlign.Center`. Размер подобран для русского поздравления:
+исходные `100.sp` не помещались в ширину экрана и разрывали слово «рождения»
+посередине; `72.sp` позволяют вывести всё слово целиком. Подпись имеет размер `36.sp` и прижата к правому краю через
+`Modifier.align(Alignment.End)`.
 
 `GreetingImage` накладывает текст на изображение в контейнере `Box`:
 
@@ -85,9 +88,9 @@ Box(modifier = modifier) {
 `drawable-nodpi/androidparty.png` взят из официального учебного репозитория
 Google (см. `THIRD_PARTY_NOTICES.md`).
 
-<img src="docs/screenshots/HappyBirthday.png" width="300" alt="Happy Birthday: открытка с фоном, поздравлением и подписью From Emma">
+<img src="docs/screenshots/HappyBirthday.png" width="300" alt="С днём рождения!: открытка с полупрозрачным фоном, русским поздравлением и подписью «От Эммы»">
 
-## 2. Compose Article — контрольное задание 1
+## 2. «Статья о Compose» (проект `ComposeArticle`) — контрольное задание 1
 
 Проект `ComposeArticle` повторяет экран статьи из рисунка 2.36 задания.
 `ArticleCard` принимает заголовок, два абзаца и `Painter`. В колонке сверху
@@ -95,35 +98,39 @@ Google (см. `THIRD_PARTY_NOTICES.md`).
 
 1. `Image(painter = imagePainter, contentDescription = null)` с шапкой
    `bg_compose_background.png`;
-2. заголовок `Jetpack Compose tutorial`, `fontSize = 24.sp`, отступ `16.dp`;
+2. заголовок «Руководство по Jetpack Compose», `fontSize = 24.sp`, отступ `16.dp`;
 3. короткое описание с отступами по `16.dp` слева и справа и
    `textAlign = TextAlign.Justify`;
 4. длинный третий абзац с отступом `16.dp` и выравниванием
    `TextAlign.Justify`.
 
+Для русского текста обоим абзацам заданы `fontSize = 14.sp` и
+`lineHeight = 20.sp`: так более длинные русские фразы целиком помещаются на
+экране и не обрезаются снизу.
+
 Все три строки находятся в `strings.xml` под именами
 `title_jetpack_compose_tutorial`, `compose_short_desc` и `compose_long_desc`.
 Шапка статьи взята из официального репозитория курса.
 
-<img src="docs/screenshots/ComposeArticle.png" width="300" alt="Compose Article: иллюстрированная статья Jetpack Compose tutorial">
+<img src="docs/screenshots/ComposeArticle.png" width="300" alt="Статья о Compose: иллюстрированная статья «Руководство по Jetpack Compose»">
 
-## 3. Task Manager — контрольное задание 2
+## 3. «Менеджер задач» (проект `TaskManager`) — контрольное задание 2
 
 Проект `TaskManager` показывает экран успешного завершения задач. Корневой
 `Column` занимает весь экран и центрирует содержимое по вертикали и
 горизонтали. Компонент `Image` выводит `ic_task_completed.png`; под ним
 расположены два `Text`:
 
-- `All tasks completed` — жирный шрифт (`FontWeight.Bold`), отступы `24.dp`
+- «Все задачи выполнены» — жирный шрифт (`FontWeight.Bold`), отступы `24.dp`
   сверху и `8.dp` снизу;
-- `Nice work!` — размер `16.sp`.
+- «Отличная работа!» — размер `16.sp`.
 
 Обе строки вынесены в ресурсы `all_tasks_completed` и `nice_work`. Для
 стабильного размера изображения на разных экранах задана ширина `220.dp`.
 
-<img src="docs/screenshots/TaskManager.png" width="300" alt="Task Manager: зелёная галочка, All tasks completed и Nice work!">
+<img src="docs/screenshots/TaskManager.png" width="300" alt="Менеджер задач: зелёная галочка, надписи «Все задачи выполнены» и «Отличная работа!»">
 
-## 4. Compose Quadrant — контрольное задание 3
+## 4. «Квадранты Compose» (проект `ComposeQuadrant`) — контрольное задание 3
 
 Проект `ComposeQuadrant` делит экран на четыре равных квадранта. Внешний
 `Column` содержит два `Row` с весом `1f`; каждый дочерний `ComposableInfoCard`
@@ -136,17 +143,17 @@ Google (см. `THIRD_PARTY_NOTICES.md`).
 
 | Квадрант | Заголовок | Цвет фона |
 |---|---|---|
-| Верхний левый | Text composable | `Color(0xFFEADDFF)` |
-| Верхний правый | Image composable | `Color(0xFFD0BCFF)` |
-| Нижний левый | Row composable | `Color(0xFFB69DF8)` |
-| Нижний правый | Column composable | `Color(0xFFF6EDFF)` |
+| Верхний левый | Текстовый компонент | `Color(0xFFEADDFF)` |
+| Верхний правый | Компонент изображения | `Color(0xFFD0BCFF)` |
+| Нижний левый | Горизонтальный ряд | `Color(0xFFB69DF8)` |
+| Нижний правый | Вертикальный столбец | `Color(0xFFF6EDFF)` |
 
 Все восемь строк названий и описаний находятся в `strings.xml`. Цвета
 проверены по скриншоту: пиксели фона совпали с заданными значениями.
 
-<img src="docs/screenshots/ComposeQuadrant.png" width="300" alt="Compose Quadrant: четыре цветных квадранта с описаниями composable-функций">
+<img src="docs/screenshots/ComposeQuadrant.png" width="300" alt="Квадранты Compose: четыре цветных квадранта с русскими описаниями composable-функций">
 
-## 5. My Information — контрольное задание 4
+## 5. «Обо мне» (проект `MyInformation`) — контрольное задание 4
 
 Проект `MyInformation` показывает краткую информацию о студенте. Экран
 построен по примерному макету с рисунка 2.39:
@@ -164,7 +171,7 @@ email в задании не указаны, использованы запол
 `+00 (00) 000 000` и `email@domain.com`; в поле социальной сети указан
 публичный GitHub-аккаунт `@CrestaOne`.
 
-<img src="docs/screenshots/MyInformation.png" width="300" alt="My Information: карточка студента с аватаром, именем, группой и контактами">
+<img src="docs/screenshots/MyInformation.png" width="300" alt="Обо мне: карточка студента с аватаром, именем, группой и контактами">
 
 ## Сборка
 
@@ -183,7 +190,7 @@ foreach ($project in "HappyBirthday", "TaskManager", "ComposeArticle", "ComposeQ
 В Linux / macOS используется `./gradlew assembleDebug`. Готовый отладочный
 APK каждого проекта появляется в
 `<Проект>/app/build/outputs/apk/debug/app-debug.apk`. Проекты также
-открываются в Android Studio через File → Open.
+открываются в Android Studio через «Файл → Открыть».
 
 ## Установка и запуск
 
@@ -208,11 +215,11 @@ adb shell am start -n com.example.myinformation/.MainActivity
 
 | Проект | `assembleDebug` | `sdkVersion` / `targetSdk` | Запуск на Android 8.0 |
 |---|---|---|---|
-| HappyBirthday | BUILD SUCCESSFUL | 24 / 34 | Поздравление и подпись поверх полупрозрачного фона |
-| ComposeArticle | BUILD SUCCESSFUL | 24 / 34 | Шапка, заголовок и оба абзаца отображаются |
-| TaskManager | BUILD SUCCESSFUL | 24 / 34 | Картинка и обе подписи по центру экрана |
-| ComposeQuadrant | BUILD SUCCESSFUL | 24 / 34 | Все четыре цветных квадранта и восемь текстов на месте |
-| MyInformation | BUILD SUCCESSFUL | 24 / 34 | Профиль, имя, группа и три контактные строки отображаются |
+| `HappyBirthday` — «С днём рождения!» | BUILD SUCCESSFUL | 24 / 34 | Русское поздравление и подпись поверх полупрозрачного фона |
+| `ComposeArticle` — «Статья о Compose» | BUILD SUCCESSFUL | 24 / 34 | Шапка, русский заголовок и оба абзаца отображаются |
+| `TaskManager` — «Менеджер задач» | BUILD SUCCESSFUL | 24 / 34 | Картинка и обе русские подписи по центру экрана |
+| `ComposeQuadrant` — «Квадранты Compose» | BUILD SUCCESSFUL | 24 / 34 | Все четыре цветных квадранта и восемь русских текстов на месте |
+| `MyInformation` — «Обо мне» | BUILD SUCCESSFUL | 24 / 34 | Профиль, имя, группа и три контактные строки отображаются |
 
 У всех пяти APK по данным `aapt dump badging`: `sdkVersion:'24'`,
 `targetSdkVersion:'34'`, `compileSdkVersion='37'`. Скриншоты в

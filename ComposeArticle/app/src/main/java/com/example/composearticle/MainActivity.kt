@@ -67,11 +67,15 @@ private fun ArticleCard(
         Text(
             text = shortDescription,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp),
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
             textAlign = TextAlign.Justify
         )
         Text(
             text = longDescription,
             modifier = Modifier.padding(16.dp),
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
             textAlign = TextAlign.Justify
         )
     }

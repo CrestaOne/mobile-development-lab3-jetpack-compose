@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Task Manager</string>
-    <string name="all_tasks_completed">All tasks completed</string>
-    <string name="nice_work">Nice work!</string>
+    <string name="app_name">Менеджер задач</string>
+    <string name="all_tasks_completed">Все задачи выполнены</string>
+    <string name="nice_work">Отличная работа!</string>
 </resources>

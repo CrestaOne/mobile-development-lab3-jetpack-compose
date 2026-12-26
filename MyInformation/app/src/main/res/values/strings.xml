@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">My Information</string>
+    <string name="app_name">Обо мне</string>
     <string name="full_name">Вовк Глеб Алексеевич</string>
     <string name="person_title">Студент группы ПИз-241</string>
     <string name="phone">+00 (00) 000 000</string>

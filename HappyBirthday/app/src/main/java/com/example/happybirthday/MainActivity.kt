@@ -55,8 +55,8 @@ fun GreetingText(
     ) {
         Text(
             text = message,
-            fontSize = 100.sp,
-            lineHeight = 116.sp,
+            fontSize = 72.sp,
+            lineHeight = 88.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 16.dp)
         )

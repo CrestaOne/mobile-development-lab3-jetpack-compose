@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Compose Article</string>
-    <string name="title_jetpack_compose_tutorial">Jetpack Compose tutorial</string>
-    <string name="compose_short_desc">Jetpack Compose is a modern toolkit for building native Android UI. Compose simplifies and accelerates UI development on Android with less code, powerful tools, and intuitive Kotlin APIs.</string>
-    <string name="compose_long_desc">In this tutorial, you build a simple UI component with declarative functions. You call Compose functions to say what elements you want and the Compose compiler does the rest. Compose is built around Composable functions. These functions let you define your app\'s UI programmatically because they let you describe how it should look and provide data dependencies, rather than focus on the process of the UI\'s construction, such as initializing an element and then attaching it to a parent. To create a Composable function, you add the @Composable annotation to the function name.</string>
+    <string name="app_name">Статья о Compose</string>
+    <string name="title_jetpack_compose_tutorial">Руководство по Jetpack Compose</string>
+    <string name="compose_short_desc">Jetpack Compose — современный инструментарий для создания нативных пользовательских интерфейсов Android. Compose упрощает и ускоряет разработку интерфейсов на Android: требуется меньше кода, а в вашем распоряжении мощные инструменты и интуитивно понятные API Kotlin.</string>
+    <string name="compose_long_desc">В этом руководстве вы создадите простой компонент интерфейса с помощью декларативных функций. Вы вызываете функции Compose, чтобы описать нужные элементы, а компилятор Compose делает всё остальное. Compose построен на composable-функциях. Эти функции позволяют описывать интерфейс приложения программно: вы описываете, как он должен выглядеть, и указываете зависимости данных, вместо того чтобы сосредотачиваться на процессе построения интерфейса — инициализации элемента и последующем присоединении его к родителю. Чтобы создать composable-функцию, добавьте аннотацию @Composable к имени функции.</string>
 </resources>
